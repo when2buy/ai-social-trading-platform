@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --background: #04070f;
+  --background-2: #0a1327;
+  --background-3: #1a2f5c;
+  --foreground: #e8edf8;
+  --foreground-muted: #9aa5c4;
+  --card: rgba(19, 32, 58, 0.72);
+  --card-border: rgba(82, 112, 161, 0.24);
+  --glass-highlight: rgba(129, 162, 255, 0.12);
+  --accent-green: #00d1c1;
+  --accent-red: #ff4d4d;
+  --accent-blue: #4a89f7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--foreground-muted);
+  --font-sans: var(--font-inter);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background: radial-gradient(
+      110% 60% at 10% 10%,
+      rgba(49, 92, 175, 0.32),
+      rgba(49, 92, 175, 0) 70%
+    ),
+    radial-gradient(
+      80% 55% at 80% 0%,
+      rgba(0, 209, 193, 0.15),
+      rgba(0, 209, 193, 0) 65%
+    ),
+    linear-gradient(150deg, var(--background), var(--background-2) 45%, #020409);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass-surface {
+  background: linear-gradient(135deg, rgba(26, 45, 91, 0.7), rgba(18, 28, 48, 0.82));
+  border: 1px solid var(--card-border);
+  box-shadow:
+    0 25px 65px rgba(3, 8, 24, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.section-heading {
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: var(--foreground-muted);
+}
