@@ -1,0 +1,13 @@
+instance_identifier: 'prod-pt-v1'
+# EOD configs
+eod_close_positions: False
+eod_close_buffer_minutes: 11
+# Default broker # we are using this as the broker that does portfolio management stuff
+default_broker: 'alpaca'
+# Reporting configs
+reporting_timezone: 'US/Eastern'
+# Strategies to use
+strategies:
+  strategy_wrapper:
+    enabled: true
+    class: StrategyWrapper

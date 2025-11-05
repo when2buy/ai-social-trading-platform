@@ -1,0 +1,21 @@
+type: bollinger_rsi
+symbol: SLV
+
+market_data_broker: alpaca
+execution_broker: alpaca
+data_feed: sip
+market_data_mode: bars
+market_data_timeframe: 5min
+
+parameters:
+  lookback_window: 20       # Bollinger Bands period
+  bollinger_k: 2.0          # Standard deviation multiplier for bands
+  rsi_period: 14            # RSI calculation period
+  rsi_long_threshold: 30    # RSI threshold for long entries (oversold)
+  rsi_short_threshold: 70   # RSI threshold for short entries (overbought)
+  max_holding_period: 60    # Maximum bars to hold position
+
+position_sizing:
+  size: 1.0                # Use 100% of allocated capital
+
+initial_capital: 10000       # Capital allocated to this strategy

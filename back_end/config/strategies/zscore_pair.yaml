@@ -1,0 +1,18 @@
+type: zscore_pair
+symbols: [SNAP, PLTR]
+
+market_data_broker: alpaca
+execution_broker: alpaca
+data_feed: sip
+market_data_mode: bars
+market_data_timeframe: 5min
+
+parameters:
+  lookback_window: 240 
+  z_entry_threshold: 2.5
+  z_exit_threshold: 0.1
+
+position_sizing:
+  size: 1.0
+  
+initial_capital: 10000

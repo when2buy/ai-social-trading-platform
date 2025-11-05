@@ -1,0 +1,118 @@
+type: strategy_wrapper
+avoid_market_open: False
+avoid_market_open_minutes: 30
+instances:
+  # SPY - Sharpe: 1.084, PnL: $705.0
+  - strategy_class_name: ZScoreSingleStrategy
+    module_name: zscore_single
+    symbols: [[SPY]]
+    market_data_broker: alpaca
+    execution_broker: alpaca
+    data_feed: sip
+    market_data_mode: bars
+    market_data_timeframe: 5min
+    parameters:
+      lookback_window: 40
+      z_entry_threshold: 3.0
+      z_exit_threshold: 0.3
+    position_sizing:
+      size: 1.0
+      initial_capital: 10000
+  # PYPL - Sharpe: 0.881, PnL: $146.6
+  - strategy_class_name: ZScoreSingleStrategy
+    module_name: zscore_single
+    symbols: [[PYPL]]
+    market_data_broker: alpaca
+    execution_broker: alpaca
+    data_feed: sip
+    market_data_mode: bars
+    market_data_timeframe: 5min
+    parameters:
+      lookback_window: 40
+      z_entry_threshold: 3.0
+      z_exit_threshold: 0.3
+    position_sizing:
+      size: 1.0
+      initial_capital: 10000
+  # QQQ - Sharpe: 0.505, PnL: $812.25
+  - strategy_class_name: ZScoreSingleStrategy
+    module_name: zscore_single
+    symbols: [[QQQ]]
+    market_data_broker: alpaca
+    execution_broker: alpaca
+    data_feed: sip
+    market_data_mode: bars
+    market_data_timeframe: 5min
+    parameters:
+      lookback_window: 30
+      z_entry_threshold: 2.5
+      z_exit_threshold: 0.5
+    position_sizing:
+      size: 1.0
+      initial_capital: 10000
+  # SNAP/PLTR - Sharpe: 6.397, PnL: $877.2
+  - strategy_class_name: ZScorePairStrategy
+    module_name: zscore_pair
+    symbols: [[SNAP, PLTR]]
+    market_data_broker: alpaca
+    execution_broker: alpaca
+    data_feed: sip
+    market_data_mode: bars
+    market_data_timeframe: 5min
+    parameters:
+      lookback_window: 300
+      z_entry_threshold: 2.8
+      z_exit_threshold: 0.05
+    position_sizing:
+      size: 1.0
+      initial_capital: 10000
+  # BAC/WFC - Sharpe: 5.717, PnL: $537.0
+  - strategy_class_name: ZScorePairStrategy
+    module_name: zscore_pair
+    symbols: [[BAC, WFC]]
+    market_data_broker: alpaca
+    execution_broker: alpaca
+    data_feed: sip
+    market_data_mode: bars
+    market_data_timeframe: 5min
+    parameters:
+      lookback_window: 300
+      z_entry_threshold: 2.8
+      z_exit_threshold: 0.05
+    position_sizing:
+      size: 1.0
+      initial_capital: 10000
+  # AMZN/WMT - Sharpe: 1.663, PnL: $1465.47
+  - strategy_class_name: ZScorePairStrategy
+    module_name: zscore_pair
+    symbols: [[AMZN, WMT]]
+    market_data_broker: alpaca
+    execution_broker: alpaca
+    data_feed: sip
+    market_data_mode: bars
+    market_data_timeframe: 5min
+    parameters:
+      lookback_window: 200
+      z_entry_threshold: 2.2
+      z_exit_threshold: 0.12
+    position_sizing:
+      size: 1.0
+      initial_capital: 10000
+  # AAPL/MSFT - Sharpe: 1.922, PnL: $7552.5
+  - strategy_class_name: DynamicHedgePairStrategy
+    module_name: dynamic_hedge_pair
+    symbols: [[AAPL, MSFT]]
+    market_data_broker: alpaca
+    execution_broker: alpaca
+    data_feed: sip
+    market_data_mode: bars
+    market_data_timeframe: 5min
+    parameters:
+      lookback_window: 50
+      z_entry_threshold: 2.0
+      z_exit_threshold: 0.25
+      stop_loss: 3.0
+      max_holding_period: 90
+    position_sizing:
+      size: 1.0
+      initial_capital: 10000

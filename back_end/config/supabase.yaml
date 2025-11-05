@@ -1,0 +1,59 @@
+# Core Supabase settings
+enabled: true
+
+# Production settings (real-time trading)
+analytics_batch_size: 50
+critical_queue_size: 1000
+analytics_queue_size: 10000
+
+# Migration/backtest settings (bulk historical data)
+migration_mode:
+  analytics_batch_size: 1000
+  critical_batch_size: 100
+  critical_queue_size: 100000
+  analytics_queue_size: 500000
+
+# Connection settings
+max_retry_attempts: 3
+base_delay_seconds: 1
+max_delay_seconds: 60
+enable_realtime: true
+
+# Session validation settings
+session_validation:
+  min_duration_minutes: 5
+  min_trades: 1
+
+# Alert configuration
+alerts:
+  enabled: true
+  email_enabled: true
+  email_for_critical: true
+  heartbeat_interval_seconds: 60
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587
+  # Rate limiting (prevent spam)
+  rate_limit_minutes: 15  # Don't send same error type more than once per 15 min
+  max_alerts_per_hour: 10  # Max 10 alerts per hour total
+  # Error levels that trigger emails
+  email_error_levels:
+    - "CRITICAL"
+    - "ERROR"
+  # Specific error types that always trigger emails
+  critical_error_types:
+    - "BrokerConnectionError"
+    - "CriticalError" 
+    - "ValueError"
+    - "TypeError"
+    - "MemoryError"
+    - "SystemExit"
+    - "OSError"
+
+# Email notification settings (uses environment variables)
+# SMTP_USER=your-email@gmail.com
+# SMTP_PASS=your-app-password  
+# ALERT_EMAIL=alerts@yourdomain.com
+
+# Supabase connection (uses environment variables)
+# SUPABASE_URL=https://your-project.supabase.co
+# SUPABASE_KEY=your-anon-key

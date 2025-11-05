@@ -1,0 +1,20 @@
+type: dynamic_hedge_pair
+symbols: [AMD, NVDA]
+
+market_data_broker: alpaca
+execution_broker: alpaca
+data_feed: sip
+market_data_mode: bars
+market_data_timeframe: 5min
+
+parameters:
+  lookback_window: 60
+  z_entry_threshold: 2.0
+  z_exit_threshold: 0.3
+  z_stop_loss: 3.5
+  max_holding_periods: 120
+
+position_sizing:
+  size: 1.0
+  
+initial_capital: 10000
